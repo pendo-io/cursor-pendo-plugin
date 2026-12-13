@@ -1,6 +1,6 @@
 # Configure journey settings
 
-Use when the user wants audience, conditional split criteria, schedule, goal, rename, or description changes on an existing journey
+Use when the user wants audience, conditional split criteria, schedule, goal, rename, description, or email or guide step wait and trigger changes on an existing journey
 (`references/identify-journey.md` first).
 
 Only run steps the user asked for (or explicitly confirms now). Follow each set tool's workflow in its MCP
@@ -77,6 +77,20 @@ enforced by MCP).
 
 Search for the goal (page, feature, or track event) with `Pendo:listCountables` or `Pendo:searchEntities` per the tool's
 `WithWorkflow`, disambiguate if multiple matches, then set — do not guess `itemId`.
+
+---
+
+## Step wait and early-exit trigger (email or guide step)
+
+- **`Pendo:setOrchestrateJourneyMessageDuration`** — `durationInDays` on an email or guide step: how long the step waits
+  (email) or stays eligible (guide) before the journey continues. `stepId` (graph node id) from
+  `Pendo:getOrchestrateJourneySteps`.
+- **`Pendo:setOrchestrateJourneyMessageTrigger`** — makes the step continue early when an event happens, in addition to
+  its duration. Takes `stepId` and one rule `definition`, same shape `Pendo:buildPendoSegment` accepts; entities must already exist. Replacing a
+  trigger is supported, **removing one is not**, and `Pendo:getOrchestrateJourneySteps` does not return triggers.
+
+Both work on **draft, review or paused** journeys (not active, completed or disabled). Follow each tool's
+`WithWorkflow`. Not for the journey start date (`Pendo:setOrchestrateJourneySchedule`).
 
 ---
 
