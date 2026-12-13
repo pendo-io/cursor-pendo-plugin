@@ -38,5 +38,6 @@ API validation errors come from the tool — read the error and schema.
 | "Unknown template id" | Used UI template id from `Pendo:listOrchestrateJourneyTemplates` | Use built-in template create or `Pendo:createOrchestrateJourneyFromJson` — see create tool descriptions |
 | Email content save fails | Validation error from write tool | Read tool error + parameter schema; see `references/content-email.md` |
 | Guide content save fails | Validation error from write tool, or `rawHtmls` length does not match the guide's step count | Read tool error + parameter schema; see `references/content-guide.md` |
+| Guide content write rejected with a capability error | App is mobile or extension (only standard web apps are supported) | Relay the error; point to the Orchestrate UI; do not retry |
 | Guide clone rejected | Source is in another application or an unsupported guide type | Relay the `validation_error` reason; do not retry |
 | User request you cannot fulfill | No MCP tool for that action | Say you have no MCP tool; user verifies in Orchestrate UI or KB |

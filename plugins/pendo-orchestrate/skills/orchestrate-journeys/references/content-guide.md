@@ -17,7 +17,7 @@ tool error and tell the user (saving HTML returns `field_not_editable`). A journ
 
 `Pendo:updateOrchestrateGuideContent` only works on **HTML editor** guides.
 
-- A guide added with `Pendo:addOrchestrateJourneyGuideNode` always works.
+- A guide can be added with `Pendo:addOrchestrateJourneyGuideNode` in any app, but its content can only be written in standard web apps. For mobile and extension apps, `Pendo:updateOrchestrateGuideContent` returns a capability error: relay it and point to the Orchestrate UI.
 - A copied guide works only if its source guide was an HTML editor guide. Otherwise the server rejects it:
   relay the error, point to the Orchestrate UI, and do not retry.
 
