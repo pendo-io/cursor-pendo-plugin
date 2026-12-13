@@ -1,7 +1,7 @@
 {
   "name": "pendo-orchestrate",
   "displayName": "Pendo Orchestrate",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Create, configure, and edit draft Orchestrate journeys via Pendo MCP — email and guide steps, multi-step journeys and conditional split flows; plus read-only insights: journey checkups, reach diagnosis, outcome checks, program reports. Activation in Orchestrate UI.",
   "author": {
     "name": "Pendo",
