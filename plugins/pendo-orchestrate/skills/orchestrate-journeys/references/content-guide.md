@@ -42,7 +42,7 @@ Every call creates a **new** guide. It never attaches an existing one.
 2. `Pendo:getOrchestrateJourneySteps` (same status and 20-step checks), then resolve `edgeId` as above.
 3. `Pendo:cloneOrchestrateJourneyGuide` with `journeyId`, `edgeId`, `sourceGuideId` (optional `name`).
 
-The source must be in the **same application**, standalone or in a journey. NPS, form, watermark, Resource Center, announcement, email and `html` editor guides cannot be copied. If the server rejects the source
+The source must be in the **same application**, standalone or in a journey. NPS, form, watermark, Resource Center, announcement, email and raw-HTML (`editorType` `html`) guides cannot be copied. If the server rejects the source
 (`validation_error`), relay the reason and do not retry.
 
 ---
