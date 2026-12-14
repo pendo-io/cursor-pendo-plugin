@@ -4,7 +4,7 @@
 days, conditional split topology).
 
 **This file:** topology only — how steps connect. Adjust names, ids, and wait days to match the user.
-Audience, segments, schedule, and email content live in other reference files — not here.
+Audience, segments, schedule, and email and guide content live in other reference files — not here.
 
 ---
 
@@ -16,6 +16,7 @@ Audience, segments, schedule, and email content live in other reference files �
 | Welcome or onboarding sequence (2 emails) | Pattern 1 |
 | Re-engage inactive users, retention emails, win-back | Pattern 2 |
 | Different follow-ups by behavior (after intro email) | Pattern 3 |
+| Email first, then an in-app guide | Pattern 4 |
 
 All custom graphs use `Pendo:createOrchestrateJourneyFromJson` — see `references/intake.md`.
 
@@ -59,3 +60,27 @@ Start -> [Introduction] -> (conditional split) --Yes--> [Power-user tips] -> Exi
 Split has **no wait**. Split **topology** is set at create; Yes/No **criteria** are not `templateJson`. After
 create, set **Yes** criteria (saved segment) with **`Pendo:setOrchestrateJourneyConditionNodeRule`** — full workflow in
 `references/configuration.md`. Compound or custom split rules — Orchestrate UI only.
+
+---
+
+## Pattern 4 - Email then in-app guide
+
+Use when the user wants an email first and an in-app guide as the follow-up.
+
+```
+Start -> [Announcement email] -> [Feature guide] -> Exit
+         wait: 2 days            wait: 1 day
+```
+
+A guide is a Message node, like an email. Two ways to build it:
+
+- **At create:** in `templateJson`, add a Message node with `messageData.type` `Guide`, a `name` and
+  `durationInDays`. Use `Pendo:createOrchestrateJourneyFromJson`.
+- **After create:**
+  1. Read the journey with `Pendo:getOrchestrateJourneySteps`. It must be draft or review.
+  2. Take the `edgeId` of the email's outgoing edge.
+  3. Add the guide on that edge with `Pendo:addOrchestrateJourneyGuideNode` or
+     `Pendo:cloneOrchestrateJourneyGuide`.
+
+On a guide step, `durationInDays` works like on an email: days to wait after this step before the next one
+(default 1 when adding after create). Guide content details: `references/content-guide.md`.
