@@ -76,11 +76,8 @@ A guide is a Message node, like an email. Two ways to build it:
 
 - **At create:** in `templateJson`, add a Message node with `messageData.type` `Guide`, a `name` and
   `durationInDays`. Use `Pendo:createOrchestrateJourneyFromJson`.
-- **After create:**
-  1. Read the journey with `Pendo:getOrchestrateJourneySteps`. It must be draft or review.
-  2. Take the `edgeId` of the email's outgoing edge.
-  3. Add the guide on that edge with `Pendo:addOrchestrateJourneyGuideNode` or
-     `Pendo:cloneOrchestrateJourneyGuide`.
+- **After create:** add the guide on the email's outgoing edge with `Pendo:addOrchestrateJourneyGuideNode` or
+  `Pendo:cloneOrchestrateJourneyGuide`.
 
-On a guide step, `durationInDays` works like on an email: days to wait after this step before the next one
-(default 1 when adding after create). Guide content details: `references/content-guide.md`.
+On a guide step, `durationInDays` works like on an email: days to wait after this step before the next one.
+Guide content details: `references/content-guide.md`.
