@@ -16,7 +16,7 @@ Audience, segments, schedule, and email and guide content live in other referenc
 | Welcome or onboarding sequence (2 emails) | Pattern 1 |
 | Re-engage inactive users, retention emails, win-back | Pattern 2 |
 | Different follow-ups by behavior (after intro email) | Pattern 3 |
-| Email first, then an in-app guide | Pattern 4 |
+| Email first, then a guide | Pattern 4 |
 
 All custom graphs use `Pendo:createOrchestrateJourneyFromJson` — see `references/intake.md`.
 
@@ -63,21 +63,17 @@ create, set **Yes** criteria (saved segment) with **`Pendo:setOrchestrateJourney
 
 ---
 
-## Pattern 4 - Email then in-app guide
+## Pattern 4 - Email then guide
 
-Use when the user wants an email first and an in-app guide as the follow-up.
+Use when the user wants an email first and a guide as the follow-up.
 
 ```
 Start -> [Announcement email] -> [Feature guide] -> Exit
-         wait: 2 days            wait: 1 day
+         wait: 2 days            eligible: 7 days
 ```
 
-A guide is a Message node, like an email. Two ways to build it:
-
-- **At create:** in `templateJson`, add a Message node with `messageData.type` `Guide`, a `name` and
-  `durationInDays`. Use `Pendo:createOrchestrateJourneyFromJson`.
-- **After create:** add the guide on the email's outgoing edge with `Pendo:addOrchestrateJourneyGuideNode` or
-  `Pendo:cloneOrchestrateJourneyGuide`.
-
-On a guide step, `durationInDays` works like on an email: days to wait after this step before the next one.
-Guide content details: `references/content-guide.md`.
+Linear sequence. A guide is a Message node like an email: set `messageData.type` `Guide` in `templateJson`.
+Wait before the guide goes on the **email**, as in Pattern 1. On a guide, `durationInDays` is how many days the
+guide stays eligible for the visitor, not a wait before the next step.
+On an existing journey, add it with `Pendo:addOrchestrateJourneyGuideNode` or `Pendo:cloneOrchestrateJourneyGuide`;
+guide content: `references/content-guide.md`.
